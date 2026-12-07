@@ -71,6 +71,13 @@ const commands = [
     .addIntegerOption((opt) =>
       opt.setName("cantidad").setDescription("Pesetas a apostar").setMinValue(1).setRequired(true)
     ),
+
+  new SlashCommandBuilder()
+    .setName("faltada")
+    .setDescription("Torrente suelta una faltada en el canal de voz")
+    .addUserOption((opt) =>
+      opt.setName("victima").setDescription("A quién le cae (aleatorio si no eliges)").setRequired(false)
+    ),
 ].map((cmd) => cmd.toJSON());
 
 const token = process.env.DISCORD_TOKEN;

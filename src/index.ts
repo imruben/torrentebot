@@ -8,6 +8,8 @@ import { handleApostar } from "./commands/apostar";
 import { handlePon, handleCola, handleSkip, handleStop, handlePausa, handleSigue, handleAutodj } from "./commands/music";
 import { handleRuleta, handleRuletaSelect, handleRuletaModal } from "./commands/ruleta";
 import { handleVoiceStateUpdate, startVoiceTicker } from "./events/voiceTracker";
+import { handleFaltada } from "./commands/faltada";
+import { startFaltadaScheduler } from "./faltada";
 
 client.once(Events.ClientReady, (bot) => {
   console.log(`[TorrenteBot] Logged in as ${bot.user.tag}`);
@@ -15,6 +17,7 @@ client.once(Events.ClientReady, (bot) => {
 
 // ─── Voice state tracking (pesetas) ──────────────────────────────────────────
 startVoiceTicker(client);
+startFaltadaScheduler(client);
 
 client.on(Events.VoiceStateUpdate, (oldState, newState) => {
   handleVoiceStateUpdate(oldState, newState);
@@ -37,6 +40,7 @@ client.on(Events.InteractionCreate, async (interaction) => {
         case "sigue":    await handleSigue(i);   break;
         case "autodj":   await handleAutodj(i);  break;
         case "ruleta":   await handleRuleta(i);  break;
+        case "faltada":  await handleFaltada(i); break;
       }
     } else if (interaction.isStringSelectMenu()) {
       const i = interaction as StringSelectMenuInteraction;
