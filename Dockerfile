@@ -20,8 +20,9 @@ WORKDIR /app
 
 ENV NODE_ENV=production
 
+ARG YTDLP_CACHE_BUST=2026-12-07
 RUN apk add --no-cache ffmpeg python3 py3-pip make g++ && \
-    pip3 install --break-system-packages "yt-dlp[default]"
+    pip3 install --break-system-packages --pre -U "yt-dlp[default]"
 
 COPY package*.json ./
 RUN npm ci --omit=dev

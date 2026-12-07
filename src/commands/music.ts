@@ -168,7 +168,6 @@ async function resolveWithYtDlp(query: string): Promise<{ title: string; url: st
     "--print", "webpage_url",
     "--no-playlist",
     "--js-runtimes", "node",
-    "--extractor-args", "youtube:player_client=web",
     "--remote-components", "ejs:github",
     "--skip-download",
   ];
@@ -203,8 +202,7 @@ async function getRelatedSong(
       "--flat-playlist",
       "--playlist-items", "2:8", // grab items 2–8 (skip item 1 = the song itself)
       "--js-runtimes", "node",
-      "--extractor-args", "youtube:player_client=web",
-      "--remote-components", "ejs:github",
+        "--remote-components", "ejs:github",
     ];
 
     if (existsSync(COOKIES_PATH)) args.push("--cookies", COOKIES_PATH);
@@ -287,7 +285,6 @@ function playNext(guildId: string, client: import("discord.js").Client): void {
     "--no-playlist",
     "--quiet",
     "--js-runtimes", "node",
-    "--extractor-args", "youtube:player_client=web",
     "--remote-components", "ejs:github",
   ];
 
