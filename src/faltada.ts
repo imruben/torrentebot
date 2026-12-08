@@ -178,6 +178,7 @@ function pickBusiestChannel(guild: Guild): VoiceBasedChannel | null {
 }
 
 export function startFaltadaScheduler(client: Client): void {
+  if (process.env.FALTADA_AUTO !== "true") return;
   if (!isFaltadaConfigured()) {
     console.warn("[Faltada] GROQ_API_KEY / ELEVENLABS_API_KEY / ELEVENLABS_VOICE_ID not set — faltadas disabled");
     return;
