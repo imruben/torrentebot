@@ -10,7 +10,7 @@ import {
 } from "@discordjs/voice";
 import { Readable } from "stream";
 
-const GROQ_MODEL = process.env.GROQ_MODEL ?? "llama-3.3-70b-versatile";
+const GROQ_MODEL = process.env.GROQ_MODEL ?? "openai/gpt-oss-120b";
 const ELEVENLABS_MODEL = process.env.ELEVENLABS_MODEL ?? "eleven_multilingual_v2";
 const MIN_DELAY_MS = Number(process.env.FALTADA_MIN_MINUTES ?? 10) * 60_000;
 const MAX_DELAY_MS = Number(process.env.FALTADA_MAX_MINUTES ?? 30) * 60_000;
@@ -37,8 +37,10 @@ async function generateInsult(victim: string, others: string[]): Promise<string>
     },
     body: JSON.stringify({
       model: GROQ_MODEL,
-      temperature: 1.1,
-      max_tokens: 120,
+      temperature: 1,
+      max_tokens: 1000,
+      reasoning_effort: "low",
+      include_reasoning: false,
       messages: [
         { role: "system", content: SYSTEM_PROMPT },
         {
