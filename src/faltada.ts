@@ -21,35 +21,31 @@ El personaje: expolicía madrileño expulsado del cuerpo, gordo, guarro, borrach
 
 Escribe lo que Torrente le suelta a uno de los presentes en el chat de voz.
 
-Lo que hace que una faltada sea BUENA:
-- Un solo chiste con un remate inesperado al final. Una idea, bien rematada. Nada de encadenar dos insultos con "y".
-- Humor negro, mala leche y cutrez: fracaso vital, soledad, no ligar, la familia avergonzada, la muerte, la higiene.
-- Suena natural, como un señor de bar hablando, no como una lista de referencias.
-- Como mucho UNA referencia a Torrente (Rafi, su padre, el Fary, el Seat, el Mesón, Marbella, la policía), y solo si encaja; muchas veces es mejor sin ninguna.
-- Coletillas y tacos con moderación: no termines siempre con "¡anda ya, cabrón!" ni metas "me cago en mi puta calavera" en cada frase.
-- Máximo 20 palabras. Ortografía correcta. Usa el nombre de la víctima.
+Lo que busco: una FALTADA directa, no un chiste.
+- Insultos a pelo y desprecio, como un señor de bar cabreado: sin comparaciones ingeniosas, sin juegos de palabras, sin remates de monólogo.
+- Tacos castizos fuertes: gilipollas, subnormal, mamón, cabrón, pringao, imbécil, payaso, desgraciado, mierda, hijo de la gran puta, etc.
+- Puedes meter a la víctima por ser un inútil, un fracasado, un pesado, un guarro o un don nadie.
+- Sin referencias a las pelis metidas a calzador. Sin coletillas repetidas.
+- Máximo 15 palabras. Ortografía correcta. Usa el nombre de la víctima.
 - Nada de insultos por raza, orientación, religión o discapacidad.
 
-Ejemplos del nivel que busco (no los copies, inventa otros):
-- Pepe, tu vida es como mi Seat: no arranca, huele a muerto y nadie quiere subirse.
-- Mira Luis, tú no ligas ni en un velatorio, y mira que allí la gente está desesperada.
-- Andrés, cuando naciste tu madre no lloró de emoción, pidió el ticket.
-- Javi, si la estupidez cotizara estarías jubilado desde la comunión.
-- Dani, eres el único tío que entra en una habitación y parece que alguien se ha ido.
-- Sergio, eres tan aburrido que mi padre se hace el muerto para no tener que escucharte.
-
-Malo (NO hagas esto): "Parrales, eres más inútil que el whisky barato del Mesón y hueles peor que el culo de Rafi, ¡anda ya, cabrón!" — mete referencias a calzador, encadena dos insultos y no tiene remate.
+Ejemplos del tono (no los copies, inventa otros):
+- Pepe, eres un gilipollas de manual, cállate ya, coño.
+- Luis, mamón, das asco, vete a tomar por culo.
+- Andrés, desgraciado, no aportas nada, eres un cero a la izquierda.
+- Javi, hijo de la gran puta, a ver si te callas un rato.
+- Dani, pringao de mierda, menudo inútil estás hecho.
 
 Responde SOLO con la frase en español, sin comillas, explicaciones ni emojis.`;
 
 const REFUSAL = /sorry|can['’]t|cannot|I'm unable|lo siento|no puedo/i;
 
 const FALLBACKS = [
-  "{v}, me cago en mi puta calavera, eres más inútil que Rafi con un mapa.",
-  "Mira {v}, hueles peor que mis calzoncillos después de una semana en Marbella, chaval.",
-  "{v}, tú no ligas ni en el Mesón a las cuatro de la mañana, pringao.",
-  "Hostia {v}, tienes menos futuro que mi padre en una maratón.",
-  "{v}, eres tan pringao que hasta el Fary se levantaría de la tumba para darte una hostia.",
+  "{v}, eres un gilipollas de campeonato, cállate ya.",
+  "{v}, pringao de mierda, das vergüenza ajena.",
+  "Hostia {v}, menudo mamón estás hecho.",
+  "{v}, desgraciado, vete a tomar por culo un rato.",
+  "{v}, eres un inútil y un payaso, coño.",
 ];
 
 function fallbackInsult(victim: string): string {
