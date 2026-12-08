@@ -11,6 +11,7 @@ import { handleVoiceStateUpdate, startVoiceTicker } from "./events/voiceTracker"
 import { handleFaltada } from "./commands/faltada";
 import { startFaltadaScheduler } from "./faltada";
 import { commands } from "./commandDefs";
+import { BOT_CHANNEL_ID } from "./utils";
 
 client.once(Events.ClientReady, async (bot) => {
   console.log(`[TorrenteBot] Logged in as ${bot.user.tag}`);
@@ -44,6 +45,10 @@ client.on(Events.InteractionCreate, async (interaction) => {
   try {
     if (interaction.isChatInputCommand()) {
       const i = interaction as ChatInputCommandInteraction;
+      if (BOT_CHANNEL_ID && i.channelId !== BOT_CHANNEL_ID) {
+        await i.reply({ content: `Aquí no, chaval. Los comandos van en <#${BOT_CHANNEL_ID}>.`, ephemeral: true });
+        return;
+      }
       switch (i.commandName) {
         case "audio":    await handleAudio(i);   break;
         case "pesetas":  await handleRanking(i); break;

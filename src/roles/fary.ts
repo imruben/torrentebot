@@ -11,9 +11,10 @@ import path from "path";
 import fs from "fs";
 import client from "../client";
 import { getTopUser, getFaryHolder, setFaryHolder, clearFaryHolder } from "../db";
+import { BOT_CHANNEL_ID } from "../utils";
 
 const FARY_ROLE_NAME = "El Fary";
-const ANNOUNCEMENT_CHANNEL_ID = "1181307409583591486";
+const ANNOUNCEMENT_CHANNEL_ID = BOT_CHANNEL_ID ?? "1181307409583591486";
 const CORONACION_AUDIO = path.join(__dirname, "..", "..", "assets", "audio", "fary-coronacion.mp3");
 
 const PREFERRED_VOICE_CHANNEL_ID = "1196198010695209021";
