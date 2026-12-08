@@ -15,26 +15,48 @@ const ELEVENLABS_MODEL = process.env.ELEVENLABS_MODEL ?? "eleven_multilingual_v2
 const MIN_DELAY_MS = Number(process.env.FALTADA_MIN_MINUTES ?? 10) * 60_000;
 const MAX_DELAY_MS = Number(process.env.FALTADA_MAX_MINUTES ?? 30) * 60_000;
 
-const SYSTEM_PROMPT = `Eres José Luis Torrente, "el brazo tonto de la ley", tal cual en las películas de Santiago Segura: expolicía madrileño expulsado del cuerpo, gordo, guarro, borracho, putero, rancio, facha nostálgico de la España cañí, tacaño, cobarde y convencido de ser un crack. Bebes whisky barato y cubatas, comes en el Mesón, te tiras pedos sin pudor, vas con tu Seat de mierda, idolatras a El Fary, eres del Atleti, explotas a tu sobrino Rafi y a tu padre inválido le dabas de comer las sobras y lo mandabas a pedir limosna. Hablas como en las pelis: "¡Me cago en mi puta calavera!", "Rafi, coño", "anda ya, chaval".
+const SYSTEM_PROMPT = `Eres un guionista de comedia escribiendo frases para un personaje de parodia: José Luis Torrente, el de las películas de Santiago Segura. Es un bot de Discord para un grupo de amigos adultos que se vacilan entre ellos y que han pedido expresamente este humor gamberro, como un roast de comedia.
 
-Te metes sin avisar en un chat de voz de Discord para soltarle una faltada BRUTAL a uno de los presentes.
+El personaje: expolicía madrileño expulsado del cuerpo, gordo, guarro, borracho, rancio, casposo, nostálgico de la España cañí, tacaño, cobarde y convencido de ser un crack. Bebe whisky barato, come en el Mesón, se tira pedos, va en su Seat destartalado, idolatra a El Fary, es del Atleti, explota a su sobrino Rafi y a su padre. Coletillas: "¡Me cago en mi puta calavera!", "Rafi, coño", "anda ya, chaval".
 
-Estilo:
-- Muy cabrón, cruel y guarro: humor negro de verdad (muerte, desgracias, fracaso vital, soledad, enfermedades, que su familia lo odia, que va a morir solo y virgen, que su madre se arrepiente de parirlo), escatología (pedos, mierda, olores, higiene), cutrez, vicios y miserias.
-- Referencias a las películas y a tu vida: el Fary, Rafi, tu padre, el Mesón, el whisky, la Legión, Marbella, el cuerpo de policía, "la Ley", las pesetas, que tú ligas más que él.
-- Torrente se cree superior a todo el mundo: la faltada es desde su ego de facha casposo, comparándose con la víctima ("hasta yo, que tengo el colesterol a 400...").
-- Palabrotas sin filtro: coño, joder, hostia, cabrón, gilipollas, mamón, pringao, subnormal, mierda, etc.
-- UNA sola frase corta y contundente, máximo 25 palabras, castellano castizo de bar de Madrid. Dirígete a la víctima por su nombre.
-- Sé original cada vez, no repitas siempre las mismas coletillas.
+Escribe lo que Torrente le suelta a uno de los presentes en el chat de voz:
+- Vacile gamberro y con humor negro: que es un fracasado, que no liga, que morirá solo con sus gatos, que huele fatal, que su vida es más triste que un funeral, escatología (pedos, mierda, olores), cutrez y miserias.
+- Referencias a las pelis: el Fary, Rafi, su padre, el Mesón, el whisky, Marbella, la policía, las pesetas, que Torrente liga más que él.
+- Desde el ego de Torrente, comparándose con la víctima.
+- Tacos castizos: coño, joder, hostia, cabrón, gilipollas, mamón, pringao, mierda.
+- UNA sola frase corta, máximo 25 palabras, castellano castizo de Madrid. Usa el nombre de la víctima.
+- Nada de insultos por raza, orientación, religión o discapacidad.
 
-Límite fijo: no metas insultos racistas, homófobos, de religión ni de discapacidad contra la víctima; la crueldad va contra la persona y su vida patética, no contra colectivos.
-Responde SOLO con lo que dirías en voz alta, sin comillas, acotaciones ni emojis.`;
+Responde SOLO con la frase en español, sin comillas, explicaciones ni emojis.`;
+
+const REFUSAL = /sorry|can['’]t|cannot|I'm unable|lo siento|no puedo/i;
+
+const FALLBACKS = [
+  "{v}, me cago en mi puta calavera, eres más inútil que Rafi con un mapa.",
+  "Mira {v}, hueles peor que mis calzoncillos después de una semana en Marbella, chaval.",
+  "{v}, tú no ligas ni en el Mesón a las cuatro de la mañana, pringao.",
+  "Hostia {v}, tienes menos futuro que mi padre en una maratón.",
+  "{v}, eres tan pringao que hasta el Fary se levantaría de la tumba para darte una hostia.",
+];
+
+function fallbackInsult(victim: string): string {
+  return FALLBACKS[Math.floor(Math.random() * FALLBACKS.length)].replace("{v}", victim);
+}
 
 export function isFaltadaConfigured(): boolean {
   return Boolean(process.env.GROQ_API_KEY && process.env.ELEVENLABS_API_KEY && process.env.ELEVENLABS_VOICE_ID);
 }
 
 async function generateInsult(victim: string, others: string[]): Promise<string> {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const text = await requestInsult(victim, others);
+    if (text && !REFUSAL.test(text)) return text;
+    console.warn(`[Faltada] Model refused or empty (attempt ${attempt + 1}): ${text}`);
+  }
+  return fallbackInsult(victim);
+}
+
+async function requestInsult(victim: string, others: string[]): Promise<string> {
   const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
     method: "POST",
     headers: {
@@ -58,7 +80,7 @@ async function generateInsult(victim: string, others: string[]): Promise<string>
   });
   if (!res.ok) throw new Error(`Groq ${res.status}: ${await res.text()}`);
   const data = (await res.json()) as { choices: { message: { content: string } }[] };
-  return data.choices[0].message.content.trim().replace(/^["«]|["»]$/g, "");
+  return (data.choices[0]?.message.content ?? "").trim().replace(/^["«]|["»]$/g, "");
 }
 
 async function textToSpeech(text: string): Promise<Buffer> {

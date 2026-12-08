@@ -1,5 +1,4 @@
 import { ChatInputCommandInteraction, GuildMember, VoiceBasedChannel } from "discord.js";
-import { SILENT } from "../utils";
 import { torrente } from "../torrente";
 import { isFaltadaConfigured, soltarFaltada } from "../faltada";
 
@@ -26,7 +25,7 @@ export async function handleFaltada(interaction: ChatInputCommandInteraction): P
     }
   }
 
-  await interaction.deferReply(SILENT);
+  await interaction.deferReply({ ephemeral: true });
   const text = await soltarFaltada(voiceChannel, victim);
   if (text === null) {
     await interaction.editReply("Ahora estoy ocupao, coño. Espérate un rato.");
