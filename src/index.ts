@@ -10,9 +10,25 @@ import { handleRuleta, handleRuletaSelect, handleRuletaModal } from "./commands/
 import { handleVoiceStateUpdate, startVoiceTicker } from "./events/voiceTracker";
 import { handleFaltada } from "./commands/faltada";
 import { startFaltadaScheduler } from "./faltada";
+import { commands } from "./commandDefs";
 
-client.once(Events.ClientReady, (bot) => {
+client.once(Events.ClientReady, async (bot) => {
   console.log(`[TorrenteBot] Logged in as ${bot.user.tag}`);
+
+  // Register slash commands per guild (instant) and clear old global ones to avoid duplicates
+  try {
+    await bot.application.commands.set([]);
+    for (const guild of bot.guilds.cache.values()) {
+      await guild.commands.set(commands);
+    }
+    console.log(`[TorrenteBot] Registered ${commands.length} commands in ${bot.guilds.cache.size} guild(s)`);
+  } catch (err) {
+    console.error("[TorrenteBot] Failed to register commands:", err);
+  }
+});
+
+client.on(Events.GuildCreate, (guild) => {
+  guild.commands.set(commands).catch((err) => console.error("[TorrenteBot] Failed to register commands:", err));
 });
 
 // ─── Voice state tracking (pesetas) ──────────────────────────────────────────
