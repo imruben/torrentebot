@@ -353,7 +353,7 @@ export async function handlePon(interaction: ChatInputCommandInteraction): Promi
     return;
   }
 
-  await interaction.deferReply({ ...SILENT });
+  await interaction.deferReply({ ephemeral: true });
 
   const guildId = interaction.guild!.id;
   const state = getOrCreateState(guildId, interaction.channelId);
@@ -426,7 +426,7 @@ export async function handleCola(interaction: ChatInputCommandInteraction): Prom
     return `${prefix} **${song.title}** — pedida por ${by}`;
   });
 
-  await interaction.reply({ content: `${torrente("queue_header")}${autoDjStatus}\n${lines.join("\n")}`, ...SILENT });
+  await interaction.reply({ content: `${torrente("queue_header")}${autoDjStatus}\n${lines.join("\n")}`, ephemeral: true });
 }
 
 export async function handleSkip(interaction: ChatInputCommandInteraction): Promise<void> {
@@ -441,7 +441,7 @@ export async function handleSkip(interaction: ChatInputCommandInteraction): Prom
   const skipped = state.queue[0].title;
   killActiveProcesses(state);
   state.player.stop();
-  await interaction.reply({ content: torrente("skip", { title: skipped }), ...SILENT });
+  await interaction.reply({ content: torrente("skip", { title: skipped }), ephemeral: true });
 }
 
 export async function handleStop(interaction: ChatInputCommandInteraction): Promise<void> {
@@ -466,7 +466,7 @@ export async function handleStop(interaction: ChatInputCommandInteraction): Prom
   }
 
   connection?.destroy();
-  await interaction.reply({ content: torrente("stop"), ...SILENT });
+  await interaction.reply({ content: torrente("stop"), ephemeral: true });
 }
 
 export async function handlePausa(interaction: ChatInputCommandInteraction): Promise<void> {
@@ -479,7 +479,7 @@ export async function handlePausa(interaction: ChatInputCommandInteraction): Pro
   }
 
   state.player.pause();
-  await interaction.reply({ content: torrente("pause"), ...SILENT });
+  await interaction.reply({ content: torrente("pause"), ephemeral: true });
 }
 
 export async function handleSigue(interaction: ChatInputCommandInteraction): Promise<void> {
@@ -492,7 +492,7 @@ export async function handleSigue(interaction: ChatInputCommandInteraction): Pro
   }
 
   state.player.unpause();
-  await interaction.reply({ content: torrente("resume"), ...SILENT });
+  await interaction.reply({ content: torrente("resume"), ephemeral: true });
 }
 
 export async function handleAutodj(interaction: ChatInputCommandInteraction): Promise<void> {
@@ -508,6 +508,6 @@ export async function handleAutodj(interaction: ChatInputCommandInteraction): Pr
 
   await interaction.reply({
     content: state.autoDj ? torrente("autodj_on") : torrente("autodj_off"),
-    ...SILENT,
+    ephemeral: true,
   });
 }

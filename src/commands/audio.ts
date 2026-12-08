@@ -34,7 +34,7 @@ export async function handleAudio(interaction: ChatInputCommandInteraction): Pro
     return;
   }
 
-  await interaction.reply({ content: torrente("audio_joining"), ...SILENT });
+  await interaction.reply({ content: torrente("audio_joining"), ephemeral: true });
 
   const connection = joinVoiceChannel({
     channelId: voiceChannel.id,

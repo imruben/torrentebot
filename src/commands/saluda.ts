@@ -27,7 +27,7 @@ export async function handleSaluda(interaction: ChatInputCommandInteraction): Pr
     return;
   }
 
-  await interaction.reply({ content: "🎙️ Uniéndome al canal...", ...SILENT });
+  await interaction.reply({ content: "🎙️ Uniéndome al canal...", ephemeral: true });
 
   const connection = joinVoiceChannel({
     channelId: voiceChannel.id,
